@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Logs & exports
+*.log
+logs/
+*.sql
+*.xml
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Maps & temp
+*.map
+.phpunit.result.cache
+composer.lock
+package-lock.json
