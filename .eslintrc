@@ -2,7 +2,13 @@
     "extends": [
         "plugin:@wordpress/eslint-plugin/esnext"
     ],
+    "plugins": [
+        "react"
+    ],
     "env": {
         "browser": true
+    },
+    "rules": {
+        "react/jsx-uses-vars": "error"
     }
 }
