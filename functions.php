@@ -14,49 +14,21 @@ if ( ! defined( '_S_VERSION' ) ) {
 
 /**
  * Sets up theme defaults and registers support for various WordPress features.
- *
- * Note that this function is hooked into the after_setup_theme hook, which
- * runs before the init hook. The init hook is too late for some features, such
- * as indicating support for post thumbnails.
  */
 function universityofaberdeen_setup() {
-	/*
-		* Make theme available for translation.
-		* Translations can be filed in the /languages/ directory.
-		* If you're building a theme based on universityofaberdeen, use a find and replace
-		* to change 'universityofaberdeen' to the name of your theme in all the template files.
-		*/
 	load_theme_textdomain( 'universityofaberdeen', get_template_directory() . '/languages' );
 
-	// Add default posts and comments RSS feed links to head.
 	add_theme_support( 'automatic-feed-links' );
-
-	/*
-		* Let WordPress manage the document title.
-		* By adding theme support, we declare that this theme does not use a
-		* hard-coded <title> tag in the document head, and expect WordPress to
-		* provide it for us.
-		*/
 	add_theme_support( 'title-tag' );
-
-	/*
-		* Enable support for Post Thumbnails on posts and pages.
-		*
-		* @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
-		*/
 	add_theme_support( 'post-thumbnails' );
 
-	// This theme uses wp_nav_menu() in one location.
 	register_nav_menus(
 		array(
 			'menu-1' => esc_html__( 'Primary', 'universityofaberdeen' ),
+			'footer' => esc_html__( 'Footer', 'universityofaberdeen' ),
 		)
 	);
 
-	/*
-		* Switch default core markup for search form, comment form, and comments
-		* to output valid HTML5.
-		*/
 	add_theme_support(
 		'html5',
 		array(
@@ -70,7 +42,6 @@ function universityofaberdeen_setup() {
 		)
 	);
 
-	// Set up the WordPress core custom background feature.
 	add_theme_support(
 		'custom-background',
 		apply_filters(
@@ -82,14 +53,8 @@ function universityofaberdeen_setup() {
 		)
 	);
 
-	// Add theme support for selective refresh for widgets.
 	add_theme_support( 'customize-selective-refresh-widgets' );
 
-	/**
-	 * Add support for core custom logo.
-	 *
-	 * @link https://codex.wordpress.org/Theme_Logo
-	 */
 	add_theme_support(
 		'custom-logo',
 		array(
@@ -105,19 +70,15 @@ add_action( 'after_setup_theme', 'universityofaberdeen_setup' );
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
  *
- * Priority 0 to make it available to lower priority callbacks.
- *
  * @global int $content_width
  */
 function universityofaberdeen_content_width() {
-	$GLOBALS['content_width'] = apply_filters( 'universityofaberdeen_content_width', 640 );
+	$GLOBALS['content_width'] = apply_filters( 'universityofaberdeen_content_width', 1200 );
 }
 add_action( 'after_setup_theme', 'universityofaberdeen_content_width', 0 );
 
 /**
  * Register widget area.
- *
- * @link https://developer.wordpress.org/themes/functionality/sidebars/#registering-a-sidebar
  */
 function universityofaberdeen_widgets_init() {
 	register_sidebar(
@@ -135,13 +96,96 @@ function universityofaberdeen_widgets_init() {
 add_action( 'widgets_init', 'universityofaberdeen_widgets_init' );
 
 /**
- * Enqueue scripts and styles.
+ * Enqueue scripts, styles, and Interactivity API script modules (no jQuery on frontend).
  */
 function universityofaberdeen_scripts() {
+	$theme_dir = get_template_directory();
+	$theme_uri = get_template_directory_uri();
+
+	wp_enqueue_style(
+		'universityofaberdeen-fonts',
+		'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
+		array(),
+		null
+	);
+
 	wp_enqueue_style( 'universityofaberdeen-style', get_stylesheet_uri(), array(), _S_VERSION );
 	wp_style_add_data( 'universityofaberdeen-style', 'rtl', 'replace' );
 
-	wp_enqueue_script( 'universityofaberdeen-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
+	$figma_css = $theme_dir . '/assets/css/figma.css';
+	if ( file_exists( $figma_css ) ) {
+		wp_enqueue_style(
+			'universityofaberdeen-figma',
+			$theme_uri . '/assets/css/figma.css',
+			array( 'universityofaberdeen-fonts' ),
+			(string) filemtime( $figma_css )
+		);
+	}
+
+	$programs_css = $theme_dir . '/assets/css/programs.css';
+	if ( file_exists( $programs_css ) ) {
+		wp_enqueue_style(
+			'universityofaberdeen-programs',
+			$theme_uri . '/assets/css/programs.css',
+			array( 'universityofaberdeen-figma' ),
+			(string) filemtime( $programs_css )
+		);
+	}
+
+	$figma_js = $theme_dir . '/assets/js/figma-main.js';
+	if ( file_exists( $figma_js ) ) {
+		wp_enqueue_script(
+			'universityofaberdeen-figma-main',
+			$theme_uri . '/assets/js/figma-main.js',
+			array(),
+			(string) filemtime( $figma_js ),
+			true
+		);
+	}
+
+	$tracker_js    = $theme_dir . '/build/click-tracker/click-tracker.js';
+	$tracker_asset = $theme_dir . '/build/click-tracker/click-tracker.asset.php';
+	if ( file_exists( $tracker_js ) ) {
+		$asset_data = file_exists( $tracker_asset ) ? require $tracker_asset : array(
+			'dependencies' => array(),
+			'version'      => (string) filemtime( $tracker_js ),
+		);
+
+		wp_enqueue_script(
+			'universityofaberdeen-click-tracker',
+			$theme_uri . '/build/click-tracker/click-tracker.js',
+			$asset_data['dependencies'],
+			$asset_data['version'],
+			true
+		);
+
+		wp_localize_script(
+			'universityofaberdeen-click-tracker',
+			'uoaTrackingConfig',
+			array(
+				'endpoint' => esc_url_raw( rest_url( 'programs/v1/track' ) ),
+				'nonce'    => wp_create_nonce( 'wp_rest' ),
+			)
+		);
+	}
+
+	if ( is_post_type_archive( 'program' ) || is_tax( 'program-type' ) ) {
+		$filter_js    = $theme_dir . '/build/programs-filter/index.js';
+		$filter_asset = $theme_dir . '/build/programs-filter/index.asset.php';
+		if ( file_exists( $filter_js ) && function_exists( 'wp_enqueue_script_module' ) ) {
+			$module_asset = file_exists( $filter_asset ) ? require $filter_asset : array(
+				'dependencies' => array( '@wordpress/interactivity' ),
+				'version'      => (string) filemtime( $filter_js ),
+			);
+
+			wp_enqueue_script_module(
+				'universityofaberdeen-programs-filter',
+				$theme_uri . '/build/programs-filter/index.js',
+				$module_asset['dependencies'],
+				$module_asset['version']
+			);
+		}
+	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
@@ -150,29 +194,64 @@ function universityofaberdeen_scripts() {
 add_action( 'wp_enqueue_scripts', 'universityofaberdeen_scripts' );
 
 /**
- * Implement the Custom Header feature.
+ * Add preconnect resource hints for Google Fonts.
+ *
+ * @param array  $urls          URLs to print for resource hints.
+ * @param string $relation_type The relation type the URLs are printed for.
+ * @return array
  */
-require get_template_directory() . '/inc/custom-header.php';
+function universityofaberdeen_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'universityofaberdeen_resource_hints', 10, 2 );
 
 /**
- * Custom template tags for this theme.
+ * Load Underscores core template helpers.
  */
-require get_template_directory() . '/inc/template-tags.php';
+$universityofaberdeen_core_includes = array(
+	'/inc/custom-header.php',
+	'/inc/template-tags.php',
+	'/inc/template-functions.php',
+	'/inc/customizer.php',
+);
+
+foreach ( $universityofaberdeen_core_includes as $universityofaberdeen_file ) {
+	$universityofaberdeen_path = get_template_directory() . $universityofaberdeen_file;
+	if ( file_exists( $universityofaberdeen_path ) ) {
+		require_once $universityofaberdeen_path;
+	}
+}
 
 /**
- * Functions which enhance the theme by hooking into WordPress.
- */
-require get_template_directory() . '/inc/template-functions.php';
-
-/**
- * Customizer additions.
- */
-require get_template_directory() . '/inc/customizer.php';
-
-/**
- * Load Jetpack compatibility file.
+ * Load Jetpack compatibility file if active.
  */
 if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
 
+/**
+ * Load custom Programs module files (zero-plugin architecture).
+ */
+$universityofaberdeen_program_includes = array(
+	'/inc/cpt-programs.php',
+	'/inc/meta-programs.php',
+	'/inc/rewrite-routing.php',
+	'/inc/tracking-helper.php',
+	'/inc/template-helpers.php',
+	'/inc/rest-programs.php',
+	'/inc/rest-tracking.php',
+	'/inc/seeder.php',
+);
+
+foreach ( $universityofaberdeen_program_includes as $universityofaberdeen_file ) {
+	$universityofaberdeen_path = get_template_directory() . $universityofaberdeen_file;
+	if ( file_exists( $universityofaberdeen_path ) ) {
+		require_once $universityofaberdeen_path;
+	}
+}

@@ -1,0 +1,538 @@
+/* Programmes Listing, Reusable Program Card (3/2/1 Grid), and Detail Page */
+
+.uoa-page-hero {
+	background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 65%, var(--navy-teal) 100%);
+	color: var(--text-white);
+	padding: 46px 0 54px;
+}
+
+.uoa-page-hero__title {
+	font-family: var(--font-heading);
+	font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+	font-weight: 800;
+	color: var(--text-white);
+	margin: 10px 0 8px;
+}
+
+.uoa-page-hero__subtitle {
+	font-size: 1rem;
+	color: var(--text-light-blue);
+	max-width: 680px;
+	line-height: 1.6;
+}
+
+/* Breadcrumbs */
+.uoa-breadcrumbs {
+	margin-bottom: 18px;
+}
+
+.uoa-breadcrumbs__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	list-style: none;
+	font-size: 0.85rem;
+	color: var(--text-light-blue);
+	margin: 0;
+	padding: 0;
+}
+
+.uoa-breadcrumbs__item {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.uoa-breadcrumbs__link {
+	color: var(--gold);
+	font-weight: 600;
+}
+
+.uoa-breadcrumbs__link:visited {
+	color: var(--text-white);
+}
+
+.uoa-breadcrumbs__link:hover,
+.uoa-breadcrumbs__link:focus-visible {
+	color: var(--text-white);
+	text-decoration: underline;
+	outline: 2px solid var(--gold);
+	outline-offset: 2px;
+	border-radius: 3px;
+}
+
+.uoa-breadcrumbs__current {
+	color: var(--text-white);
+	font-weight: 600;
+}
+
+.uoa-breadcrumbs__sep {
+	color: rgba(255, 255, 255, 0.45);
+}
+
+/* Filter Bar (Interactivity API) */
+.uoa-filter-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 34px;
+}
+
+.uoa-filter-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 24px;
+	border-radius: var(--radius-pill);
+	font-family: var(--font-heading);
+	font-size: 0.92rem;
+	font-weight: 700;
+	background-color: var(--bg-white);
+	color: var(--navy-primary);
+	border: 1.5px solid var(--navy-card-border);
+	transition: all 0.2s ease;
+}
+
+.uoa-filter-pill:hover {
+	border-color: var(--gold);
+	background-color: var(--cream-card);
+	transform: translateY(-1px);
+}
+
+.uoa-filter-pill:focus-visible {
+	outline: 3px solid var(--gold);
+	outline-offset: 2px;
+}
+
+.uoa-filter-pill.is-active {
+	background-color: var(--navy-primary);
+	color: var(--gold);
+	border-color: var(--navy-primary);
+	box-shadow: 0 4px 12px rgba(11, 30, 45, 0.2);
+}
+
+/* Status States */
+.uoa-programs-status {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 20px;
+	border-radius: var(--radius-sm);
+	margin-bottom: 24px;
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+
+.uoa-programs-status[hidden],
+.uoa-programs-empty[hidden] {
+	display: none;
+}
+
+.uoa-programs-status--loading {
+	background-color: var(--navy-card);
+	color: var(--text-white);
+}
+
+.uoa-programs-status--error {
+	background-color: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #b91c1c;
+}
+
+.uoa-spinner {
+	width: 18px;
+	height: 18px;
+	border: 2.5px solid rgba(250, 184, 37, 0.35);
+	border-top-color: var(--gold);
+	border-radius: 50%;
+	animation: uoa-spin 0.75s linear infinite;
+}
+
+@keyframes uoa-spin {
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.uoa-programs-results.is-loading {
+	opacity: 0.5;
+	pointer-events: none;
+	transition: opacity 0.2s ease;
+}
+
+.uoa-programs-empty {
+	background-color: var(--bg-white);
+	border: 1px solid var(--border-light);
+	border-radius: var(--radius-md);
+	padding: 40px 24px;
+	text-align: center;
+}
+
+.uoa-programs-empty h2 {
+	font-size: 1.35rem;
+	margin-bottom: 8px;
+	color: var(--navy-primary);
+}
+
+.uoa-programs-empty p {
+	color: var(--text-muted);
+}
+
+/* Program Groups */
+.uoa-program-group {
+	margin-bottom: 48px;
+}
+
+.uoa-program-group:last-child {
+	margin-bottom: 0;
+}
+
+.uoa-program-group__header {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	border-bottom: 2px solid rgba(11, 30, 45, 0.14);
+	padding-bottom: 12px;
+	margin-bottom: 26px;
+}
+
+.uoa-program-group__title {
+	font-family: var(--font-heading);
+	font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+	font-weight: 800;
+	color: var(--navy-primary);
+}
+
+.uoa-program-group__count {
+	font-size: 0.85rem;
+	font-weight: 700;
+	color: var(--navy-teal);
+	background: var(--bg-white);
+	padding: 4px 12px;
+	border-radius: var(--radius-pill);
+	border: 1px solid var(--border-light);
+}
+
+/* Responsive Program Card Grid: 3 / 2 / 1 */
+.uoa-programs-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 26px;
+}
+
+@media (max-width: 992px) {
+
+	.uoa-programs-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+
+	.uoa-programs-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Reusable Program Card */
+.uoa-program-card {
+	background-color: var(--navy-card);
+	border: 1px solid var(--navy-card-border);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+	display: flex;
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.uoa-program-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 14px 28px rgba(6, 24, 40, 0.24);
+	border-color: var(--gold);
+}
+
+.uoa-program-card__link {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	color: inherit;
+}
+
+.uoa-program-card__link:focus-visible {
+	outline: 3px solid var(--gold);
+	outline-offset: -3px;
+}
+
+.uoa-program-card__media {
+	width: 100%;
+	height: 205px;
+	overflow: hidden;
+	background-color: var(--navy-dark);
+}
+
+.uoa-program-card__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.35s ease;
+}
+
+.uoa-program-card:hover .uoa-program-card__img {
+	transform: scale(1.03);
+}
+
+.uoa-program-card__body {
+	padding: 22px 22px 24px;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.uoa-program-card__title {
+	font-family: var(--font-heading);
+	font-size: 1.18rem;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--gold);
+}
+
+.uoa-program-card__meta {
+	margin-top: auto;
+	padding-top: 12px;
+	border-top: 1px dotted rgba(250, 184, 37, 0.3);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.uoa-program-card__meta-item dt {
+	font-size: 0.72rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--text-light-blue);
+	margin-bottom: 2px;
+}
+
+.uoa-program-card__meta-item dd {
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--text-white);
+	margin: 0;
+}
+
+/* Single Program Detail Page */
+.uoa-detail-hero-grid {
+	display: grid;
+	grid-template-columns: 1.25fr 1fr;
+	gap: 40px;
+	align-items: center;
+}
+
+@media (max-width: 900px) {
+
+	.uoa-detail-hero-grid {
+		grid-template-columns: 1fr;
+		gap: 28px;
+	}
+}
+
+.uoa-back-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.88rem;
+	font-weight: 700;
+	color: var(--gold);
+	margin-bottom: 16px;
+}
+
+.uoa-back-link:visited {
+	color: var(--gold);
+}
+
+.uoa-back-link:hover,
+.uoa-back-link:focus-visible {
+	color: var(--text-white);
+	text-decoration: underline;
+	outline: 2px solid var(--gold);
+	outline-offset: 2px;
+	border-radius: 3px;
+}
+
+.uoa-detail-badge-row {
+	margin-bottom: 10px;
+}
+
+.uoa-type-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 14px;
+	border-radius: var(--radius-pill);
+	background-color: var(--gold);
+	border: 1px solid var(--gold);
+	color: var(--navy-primary);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+}
+
+.uoa-type-badge:visited {
+	color: var(--navy-primary);
+}
+
+.uoa-type-badge:hover,
+.uoa-type-badge:focus-visible {
+	background-color: var(--gold-hover);
+	border-color: var(--gold-hover);
+	color: var(--navy-primary);
+}
+
+.uoa-detail-facts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px 24px;
+	margin: 20px 0 28px;
+	padding: 16px 20px;
+	background-color: rgba(255, 255, 255, 0.06);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: var(--radius-md);
+}
+
+.uoa-detail-fact dt {
+	font-size: 0.75rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-light-blue);
+	margin-bottom: 3px;
+}
+
+.uoa-detail-fact dd {
+	font-size: 1.05rem;
+	font-weight: 700;
+	color: var(--text-white);
+	margin: 0;
+}
+
+@media (max-width: 480px) {
+
+	.uoa-detail-facts {
+		grid-template-columns: 1fr;
+	}
+}
+
+.uoa-detail-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+}
+
+.btn--outline-light {
+	border: 2px solid var(--text-white);
+	color: var(--text-white);
+	background: transparent;
+}
+
+.btn--outline-light:hover,
+.btn--outline-light:focus-visible {
+	background: var(--text-white);
+	color: var(--navy-primary);
+}
+
+.uoa-detail-hero-media {
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.uoa-detail-hero-img {
+	width: 100%;
+	height: 320px;
+	object-fit: cover;
+	display: block;
+}
+
+.uoa-detail-content {
+	max-width: 860px;
+}
+
+.uoa-detail-section-heading {
+	font-family: var(--font-heading);
+	font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+	font-weight: 800;
+	color: var(--navy-primary);
+}
+
+.uoa-prose {
+	margin-top: 16px;
+	font-size: 1rem;
+	line-height: 1.75;
+	color: var(--text-body);
+}
+
+.uoa-prose p + p {
+	margin-top: 14px;
+}
+
+.uoa-detail-sections-list {
+	display: flex;
+	flex-direction: column;
+	gap: 26px;
+}
+
+.uoa-detail-section-card {
+	background-color: var(--bg-white);
+	border: 1px solid var(--border-light);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+	box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+.uoa-detail-section-card.has-media {
+	display: grid;
+	grid-template-columns: 320px 1fr;
+}
+
+@media (max-width: 768px) {
+
+	.uoa-detail-section-card.has-media {
+		grid-template-columns: 1fr;
+	}
+}
+
+.uoa-detail-section-card__media {
+	width: 100%;
+	height: 100%;
+	min-height: 210px;
+	background-color: var(--navy-dark);
+}
+
+.uoa-detail-section-card__img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.uoa-detail-section-card__body {
+	padding: 28px 30px;
+}
+
+.uoa-detail-section-card__title {
+	font-family: var(--font-heading);
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: var(--navy-primary);
+}
+
+.uoa-detail-section-card__desc {
+	margin-top: 10px;
+	font-size: 0.96rem;
+	line-height: 1.7;
+	color: var(--text-body);
+}
