@@ -143,8 +143,8 @@ function universityofaberdeen_scripts() {
 		);
 	}
 
-	$tracker_js    = $theme_dir . '/build/click-tracker/index.js';
-	$tracker_asset = $theme_dir . '/build/click-tracker/index.asset.php';
+	$tracker_js    = $theme_dir . '/build/click-tracker/click-tracker.js';
+	$tracker_asset = $theme_dir . '/build/click-tracker/click-tracker.asset.php';
 	if ( file_exists( $tracker_js ) ) {
 		$asset_data = file_exists( $tracker_asset ) ? require $tracker_asset : array(
 			'dependencies' => array(),
@@ -153,7 +153,7 @@ function universityofaberdeen_scripts() {
 
 		wp_enqueue_script(
 			'universityofaberdeen-click-tracker',
-			$theme_uri . '/build/click-tracker/index.js',
+			$theme_uri . '/build/click-tracker/click-tracker.js',
 			$asset_data['dependencies'],
 			$asset_data['version'],
 			true

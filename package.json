@@ -14,7 +14,7 @@
   "scripts": {
     "build:admin": "wp-scripts build src/admin/index.js --output-path=build/admin",
     "build:tracker": "wp-scripts build src/frontend/click-tracker.js --output-path=build/click-tracker",
-    "build:interactivity": "wp-scripts build src/frontend/programs-filter.js --output-path=build/programs-filter --experimental-modules",
+    "build:interactivity": "wp-scripts build --experimental-modules --config src/frontend/webpack.interactivity.config.js",
     "build": "npm run build:admin && npm run build:tracker && npm run build:interactivity",
     "start:admin": "wp-scripts start src/admin/index.js --output-path=build/admin",
     "lint:js": "wp-scripts lint-js src/",
