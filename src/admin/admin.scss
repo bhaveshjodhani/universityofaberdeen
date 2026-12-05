@@ -4,7 +4,7 @@
 	--uoa-gold: #fab825;
 	--uoa-gold-dark: #d9990d;
 	--uoa-surface: #f8fafc;
-	--uoa-card: #ffffff;
+	--uoa-card: #fff;
 	--uoa-border: #dce3ea;
 	--uoa-text: #1e293b;
 	--uoa-muted: #64748b;
@@ -111,7 +111,7 @@
 	font-size: 14px;
 	line-height: 1.45;
 	color: var(--uoa-text);
-	background: #ffffff;
+	background: #fff;
 	transition: border-color 0.18s ease, box-shadow 0.18s ease;
 
 	&:focus {
@@ -168,7 +168,7 @@
 	line-height: 1.2;
 	cursor: pointer;
 	transition: all 0.18s ease;
-	background: #ffffff;
+	background: #fff;
 	color: var(--uoa-navy);
 
 	&:disabled {
@@ -184,7 +184,7 @@
 
 .uoa-btn--primary {
 	background: var(--uoa-navy);
-	color: #ffffff;
+	color: #fff;
 
 	&:hover:not(:disabled) {
 		background: var(--uoa-navy-soft);
@@ -202,7 +202,7 @@
 
 .uoa-btn--ghost {
 	border-color: var(--uoa-border);
-	background: #ffffff;
+	background: #fff;
 	color: var(--uoa-text);
 
 	&:hover:not(:disabled) {

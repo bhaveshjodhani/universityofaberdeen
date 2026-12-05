@@ -234,8 +234,26 @@
     var form = document.getElementById('register-form');
     var formView = document.getElementById('modal-form-view');
     var successView = document.getElementById('modal-success-view');
+    var phoneInput = document.getElementById('phone-number');
+    var phoneError = document.getElementById('phone-number-error');
 
     if (!form || !formView || !successView) return;
+
+    function isValidPhoneNumber(value) {
+      var digits = value.replace(/\D/g, '');
+      return /^\+?[0-9\s().-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+    }
+
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function () {
+        if (!phoneInput.classList.contains('is-invalid')) return;
+
+        var isValid = isValidPhoneNumber(phoneInput.value.trim());
+        phoneInput.classList.toggle('is-invalid', !isValid);
+        phoneInput.setAttribute('aria-invalid', String(!isValid));
+        if (phoneError) phoneError.hidden = isValid;
+      });
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -251,11 +269,20 @@
           validField = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
         }
 
+        if (validField && input.type === 'tel') {
+          validField = isValidPhoneNumber(value);
+        }
+
         if (!validField) {
           isValid = false;
           input.classList.add('is-invalid');
         } else {
           input.classList.remove('is-invalid');
+        }
+
+        if (input === phoneInput) {
+          input.setAttribute('aria-invalid', String(!validField));
+          if (phoneError) phoneError.hidden = validField;
         }
       });
 
@@ -268,6 +295,7 @@
       formView.setAttribute('hidden', '');
       successView.removeAttribute('hidden');
       form.reset();
+      if (phoneInput) phoneInput.removeAttribute('aria-invalid');
     });
   }
 })();

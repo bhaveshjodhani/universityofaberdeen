@@ -154,7 +154,7 @@ $valid = universityofaberdeen_validate_tracking_payload(
 );
 uoa_assert( ! is_wp_error( $valid ), 'Valid tracking payload passes validation' );
 uoa_assert( ! isset( $valid['extraEvilKey'], $valid['link']['unknown'], $valid['content_data']['ipAddress'] ), 'Unknown keys are stripped from payload' );
-uoa_assert( 'apply-now-script' === $valid['link']['label'], 'Label is sanitized to slug' );
+uoa_assert( 'apply-now' === $valid['link']['label'], 'Label is sanitized to slug' );
 
 $bad_type = universityofaberdeen_validate_tracking_payload( array( 'type' => 'hover', 'event' => 'link' ) );
 uoa_assert( is_wp_error( $bad_type ), 'Invalid type is rejected with WP_Error' );

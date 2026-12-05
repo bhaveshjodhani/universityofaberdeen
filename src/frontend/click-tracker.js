@@ -1,7 +1,7 @@
 /**
  * Delegated click-tracking sender (no jQuery, non-blocking, works with dynamic DOM).
  */
-( function () {
+( function() {
 	'use strict';
 
 	function sendTrackEvent( payload ) {
@@ -47,7 +47,7 @@
 
 	document.addEventListener(
 		'click',
-		function ( event ) {
+		function( event ) {
 			const target = event.target;
 			if ( ! target || typeof target.closest !== 'function' ) {
 				return;

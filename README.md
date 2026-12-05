@@ -9,6 +9,9 @@ I chose a **classic Underscores (`_s`) theme** for this build because:
 - The provided Figma HTML/CSS layout uses multi-column split sections, overlapping CTA banners, a custom hero carousel, and a JavaScript-driven lead-capture modal (`Register your interest` + Thank You screen) that translate directly and cleanly into semantic PHP templates (`front-page.php`, `archive-program.php`, `single-program.php`, and `template-parts/`) without Gutenberg block-serialization constraints.
 - Classic templates still let us leverage modern WordPress core APIs directly inside the theme: `@wordpress/element` (React) for the backend metabox UI, `register_post_meta()` with `show_in_rest => true`, and `@wordpress/interactivity` script modules on the frontend.
 
+### Homepage behavior
+WordPress automatically uses `front-page.php` for the site root when this theme is active; a Home page does not need to be created or selected under **Settings → Reading**. The design and section copy in this template are currently theme-defined, while programme listings, programme details, metadata, filters, and links use WordPress content and APIs. The practical brief requires converting the supplied design and building the Programs module; it does not require editing homepage sections from the dashboard.
+
 ---
 
 ## 2. Setup & Installation
@@ -22,7 +25,7 @@ I chose a **classic Underscores (`_s`) theme** for this build because:
 3. **Manual / WP-CLI Seeding (Optional):**
    - Admin UI: Go to **Programs → Seed Sample Data** and click **Run Program Seeder**.
    - WP-CLI: Run `wp uoa seed-programs` (or `wp uoa seed-programs --force`).
-4. **Database / WXR Export:** Shared externally alongside the repository deliverables.
+4. **Database / WXR Export:** After activating the theme and seeding the sample programmes, export the programme content from **Tools → Export** as WXR. Keep WXR/XML and any SQL backup outside this theme repository; `.gitignore` excludes export files.
 
 ---
 
@@ -135,20 +138,10 @@ Below are 10 sample JSON Lines covering all tracked UI elements (`program-card`,
 
 ---
 
-## 7. Git Workflow Note
-All development followed the mandatory `main -> uat -> dev -> feature/*` branching model:
-- **`main`:** Initialized with the baseline `universityofaberdeen` Underscores theme and `.gitignore`.
-- **`uat`:** Branched from `main`.
-- **`dev`:** Branched from `uat`.
-- **Feature Branches (all branched from `dev` with small conventional commits):**
-  - `feature/setup-and-docs` — `TASK-UNDERSTANDING.md`, `@wordpress/scripts` config, modular `functions.php`.
-  - `feature/cpt-setup` — `program` CPT, `program-type` taxonomy, default terms, and 10-program seeder + WP-CLI command.
-  - `feature/admin-ui` — REST-exposed meta registration + custom-styled `@wordpress/element` React repeater metabox.
-  - `feature/theme-layout` — Figma desktop/responsive Home page, header/footer, assets, Lead Form modal, and Thank You screen.
-  - `feature/frontend-programs` — Conflict-free `/programmes` routing, breadcrumbs, reusable Program Card, single detail template + JSON-LD, REST filter endpoint, and `@wordpress/interactivity` filter module.
-  - `feature/tracking` — `program_track_attr()` helper, delegated non-blocking JS tracker, `POST /wp-json/programs/v1/track`, and protected JSONL log writer + 30-day cleanup cron.
-  - `feature/readme-and-tests` — Verification tests, `README.md`, and `AI-PROMPTS.md`.
-- **Pull Requests:** Each `feature/*` branch was merged via PR into `dev`, then promoted upward via `dev -> uat` and `uat -> main`, keeping all feature branches visible.
+## 7. Git Workflow and Promotion Status
+The required workflow is `main -> uat -> dev -> feature/*`; feature branches merge to `dev` by PR, followed by PRs from `dev -> uat` and `uat -> main`.
+
+Create branches in the order `main -> uat -> dev -> feature/*`. Develop changes on feature branches and promote them with PRs from `feature/* -> dev`, then `dev -> uat` and `uat -> main`. Treat the work as released only after the promotion PRs are merged into `main`. Keep database/WXR exports outside Git.
 
 ---
 

@@ -34,6 +34,8 @@
 	list-style: none;
 	font-size: 0.85rem;
 	color: var(--text-light-blue);
+	margin: 0;
+	padding: 0;
 }
 
 .uoa-breadcrumbs__item {
@@ -45,6 +47,10 @@
 .uoa-breadcrumbs__link {
 	color: var(--gold);
 	font-weight: 600;
+}
+
+.uoa-breadcrumbs__link:visited {
+	color: var(--text-white);
 }
 
 .uoa-breadcrumbs__link:hover,
@@ -145,6 +151,7 @@
 }
 
 @keyframes uoa-spin {
+
 	to {
 		transform: rotate(360deg);
 	}
@@ -218,12 +225,14 @@
 }
 
 @media (max-width: 992px) {
+
 	.uoa-programs-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @media (max-width: 640px) {
+
 	.uoa-programs-grid {
 		grid-template-columns: 1fr;
 	}
@@ -313,6 +322,7 @@
 	font-size: 0.9rem;
 	font-weight: 700;
 	color: var(--text-white);
+	margin: 0;
 }
 
 /* Single Program Detail Page */
@@ -324,6 +334,7 @@
 }
 
 @media (max-width: 900px) {
+
 	.uoa-detail-hero-grid {
 		grid-template-columns: 1fr;
 		gap: 28px;
@@ -338,6 +349,10 @@
 	font-weight: 700;
 	color: var(--gold);
 	margin-bottom: 16px;
+}
+
+.uoa-back-link:visited {
+	color: var(--gold);
 }
 
 .uoa-back-link:hover,
@@ -358,24 +373,29 @@
 	align-items: center;
 	padding: 5px 14px;
 	border-radius: var(--radius-pill);
-	background-color: rgba(250, 184, 37, 0.16);
+	background-color: var(--gold);
 	border: 1px solid var(--gold);
-	color: var(--gold);
+	color: var(--navy-primary);
 	font-size: 0.8rem;
 	font-weight: 700;
 	letter-spacing: 0.03em;
 }
 
+.uoa-type-badge:visited {
+	color: var(--navy-primary);
+}
+
 .uoa-type-badge:hover,
 .uoa-type-badge:focus-visible {
-	background-color: var(--gold);
+	background-color: var(--gold-hover);
+	border-color: var(--gold-hover);
 	color: var(--navy-primary);
 }
 
 .uoa-detail-facts {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 24px;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px 24px;
 	margin: 20px 0 28px;
 	padding: 16px 20px;
 	background-color: rgba(255, 255, 255, 0.06);
@@ -395,6 +415,14 @@
 	font-size: 1.05rem;
 	font-weight: 700;
 	color: var(--text-white);
+	margin: 0;
+}
+
+@media (max-width: 480px) {
+
+	.uoa-detail-facts {
+		grid-template-columns: 1fr;
+	}
 }
 
 .uoa-detail-actions {
@@ -471,6 +499,7 @@
 }
 
 @media (max-width: 768px) {
+
 	.uoa-detail-section-card.has-media {
 		grid-template-columns: 1fr;
 	}

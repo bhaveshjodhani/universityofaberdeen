@@ -113,7 +113,8 @@ $uoa_modal_programs = get_posts(
 				<div class="form-row">
 					<div class="form-group">
 						<label for="phone-number"><?php esc_html_e( 'Phone number', 'universityofaberdeen' ); ?> <span class="required">*</span></label>
-						<input type="tel" id="phone-number" name="phone" class="form-control" value="+91" placeholder="+91" required>
+						<input type="tel" id="phone-number" name="phone" class="form-control" value="+91" placeholder="+91" aria-describedby="phone-number-error" required>
+						<span class="form-error" id="phone-number-error" role="alert" hidden><?php esc_html_e( 'Enter a valid phone number with 7 to 15 digits.', 'universityofaberdeen' ); ?></span>
 					</div>
 					<div class="form-group">
 						<label for="email-address"><?php esc_html_e( 'Email', 'universityofaberdeen' ); ?> <span class="required">*</span></label>
